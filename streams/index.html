@@ -3,43 +3,59 @@ title: Streams
 layout: main
 ---
 
-<section
-  id="streams"
-  tabindex="0"
-  style="margin-top: 0">
+<section id="streams" tabindex="0" style="margin-top: 0">
   <div class="container">
     <h1>Streams</h1>
-    <p>The CUII is a private german organization that reserves the right to block websites it deems to infringe copyright law. This occurs without court orders - and internet providers are following suit in a blatantly unconstitutional attack to free speech.</p>
-    <p>The CUII blocks domains. Which ones exactly? The CUII does not disclose this. But don't worry — that's why
-      <a href="https://cuiiliste.de/">cuiiliste.de</a>
-      exists: They are doing their best to collect and publish all blocked domains.
-    </p>
-    <p>Here are the blocked domains in the last 6 months:</p>
-    <div id="cuiiliste"></div>
+    <section>
+      <h2 class="fn-mono">Lumen database</h2>
+      <p>
+        Lumen is a research project at the Harvard Law School Library studying takedown notices along with other legal
+        removal requests and demands concerning online content.
+      </p>
+      <p>
+        You can follow the updates via the <a href="https://lumendatabase.org/notices_feed?format=rss">RSS feed</a>.
+      </p>
+    </section>
+    <section>
+      <h2 class="fn-mono">CUII</h2>
+      <p>
+        The CUII is a private german organization that reserves the right to block websites it deems to infringe
+        copyright law. This occurs without court orders - and internet providers are following suit in a blatantly
+        unconstitutional attack to free speech.
+      </p>
+      <p>
+        The CUII blocks domains. Which ones exactly? The CUII does not disclose this. But don't worry — that's why
+        <a href="https://cuiiliste.de/">cuiiliste.de</a>
+        exists: They are doing their best to collect and publish all blocked domains.
+      </p>
+      <p>Here are the blocked domains in the last 6 months:</p>
+      <div id="cuiiliste"></div>
+    </section>
   </div>
 </section>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const today = new Date();
-    const sixMonthsAgo = new Date(today);
-    sixMonthsAgo.setMonth(today.getMonth() - 6);
-    fetch('https://api.cuiiliste.de/blocked_domains')
-      .then(response => response.json())
-      .then(data => {
-        const list = document.getElementById('cuiiliste');
-        const ul = document.createElement('ul');
+  document.addEventListener("DOMContentLoaded", function () {
+    const today = new Date()
+    const sixMonthsAgo = new Date(today)
+    sixMonthsAgo.setMonth(today.getMonth() - 6)
+    fetch("https://api.cuiiliste.de/blocked_domains")
+      .then((response) => response.json())
+      .then((data) => {
+        const list = document.getElementById("cuiiliste")
+        const ul = document.createElement("ul")
         data
           .filter((a) => new Date(a.first_blocked_on) > sixMonthsAgo)
           .sort((a, b) => new Date(b.first_blocked_on) - new Date(a.first_blocked_on))
-          .forEach(domain => {
-            const li = document.createElement('li');
-            li.innerHTML = `${domain.first_blocked_on} - <a href="https://${domain.domain}">${domain.domain}</a>`;
-            ul.appendChild(li);
-          });
-      list.appendChild(ul);
-    }).catch(error => {
-      console.error('Error fetching blocked domains:', error);
-    });
-  });
+          .forEach((domain) => {
+            const li = document.createElement("li")
+            li.innerHTML = `${domain.first_blocked_on} - <a href="https://${domain.domain}">${domain.domain}</a>`
+            ul.appendChild(li)
+          })
+        list.appendChild(ul)
+      })
+      .catch((error) => {
+        console.error("Error fetching blocked domains:", error)
+      })
+  })
 </script>
