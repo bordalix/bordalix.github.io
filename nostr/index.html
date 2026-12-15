@@ -118,15 +118,15 @@ layout: main
     <h2>Note</h2>
     <div class="metainfo">
       <div>
-        <p>
-          <time datetime="{{ foo.date }}" class="timeago">{{ foo.date }}</time>
-          <span class="only-if-js">&middot;</span>
-          <span class="listen only-if-js false-link">listen</span>
-          <span class="stop only-if-js false-link" style="display: none">stop</span>
-        </p>
-      </div>
-      <div>
-        <p class="read"></p>
+        <div>
+          <p>
+            <time datetime="{{ foo.date }}" class="timeago">{{ foo.date }}</time>
+            <span class="only-if-js">&middot;</span>
+            <span class="listen only-if-js false-link">listen</span>
+            <span class="stop only-if-js false-link" style="display: none">stop</span>
+          </p>
+          <p class="read"></p>
+        </div>
         <p class="link"></p>
       </div>
     </div>

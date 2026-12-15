@@ -303,8 +303,9 @@ video {
   margin-bottom: 1rem;
   padding: 4px 0;
 }
-.metainfo div {
+.metainfo > div {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   margin-bottom: 0;
   padding: 0;
@@ -314,9 +315,6 @@ video {
   font-size: 0.8rem;
   padding: 0;
   margin: 0;
-}
-.metainfo div p:first-child {
-  min-height: 24px;
 }
 
 .right {

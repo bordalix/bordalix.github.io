@@ -3,9 +3,9 @@
   "prettier.printWidth": 120,
   "liquid.engine": "jekyll",
   "files.associations": {
-    "*.html": "liquid",
+    "*.html": "html",
     "*.js": "liquid-javascript",
-    "*.css": "liquid-css"
+    "*.css": "css"
   },
   // Liquid Formatting
   //
