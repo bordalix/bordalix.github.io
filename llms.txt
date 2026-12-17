@@ -1,0 +1,20 @@
+# Bordalix
+
+> Personal website and blog of Bordalix.
+
+## About
+
+- [Homepage](https://bordalix.github.io/): Main entry point for the site.
+- [Source repository](https://github.com/bordalix/bordalix.github.io): The Jekyll source for this website.
+
+## Format
+
+- Pages are written in Markdown and rendered as static HTML with Jekyll.
+- The site supports light and dark themes.
+- Navigation and article links should be treated as source links rather than as dynamic API endpoints.
+
+## Reading guidance
+
+- Start at the homepage to discover the most relevant sections and recent content.
+- Prefer page URLs over asset URLs when answering questions about the site.
+- The repository's CSS is custom and should not be assumed to use an external component library.
